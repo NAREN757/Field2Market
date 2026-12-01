@@ -81,7 +81,7 @@ export default function Register() {
       {/* Left panel */}
       <div className="hidden lg:flex lg:w-5/12 bg-green-800 text-white p-12 flex-col justify-between relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/images/farmers-field.jpg')" }} />
+          <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: `url('${import.meta.env.BASE_URL}images/farmers-field.jpg')` }} />
         </div>
         <div className="relative z-10">
           <Link to="/" className="flex items-center gap-2 font-bold text-2xl mb-12">

@@ -167,7 +167,7 @@ export default function Home() {
             </div>
             <div className="rounded-2xl overflow-hidden shadow-2xl border border-green-700/50">
               <img
-                src="/images/farmers-field.jpg"
+                src={`${import.meta.env.BASE_URL}images/farmers-field.jpg`}
                 alt="Farmers working in field"
                 className="w-full h-80 object-cover"
               />
