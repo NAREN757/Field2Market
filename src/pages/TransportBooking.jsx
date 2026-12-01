@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Search, Truck, MapPin, User, Phone, Package, Calendar, CheckCircle, Clock, AlertCircle } from 'lucide-react'
 import PublicLayout from '../layouts/PublicLayout'
 import DashboardLayout from '../layouts/DashboardLayout'
@@ -152,6 +153,7 @@ function VehicleCard({ vehicle, onBook }) {
 
 export default function TransportBooking() {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [filterType, setFilterType] = useState('all')
   const [filterAvail, setFilterAvail] = useState('all')
@@ -185,7 +187,7 @@ export default function TransportBooking() {
         {!user && (
           <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center gap-2 text-sm">
             <AlertCircle size={16} className="text-amber-600" />
-            <span className="text-amber-800"><a href="/login" className="font-medium hover:underline">Sign in</a> to book transportation.</span>
+            <span className="text-amber-800"><Link to="/login" className="font-medium hover:underline">Sign in</Link> to book transportation.</span>
           </div>
         )}
 
@@ -208,7 +210,7 @@ export default function TransportBooking() {
           <EmptyState icon={Truck} title="No vehicles found" description="Try adjusting your search or filters." />
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filtered.map(v => <VehicleCard key={v.id} vehicle={v} onBook={user ? setBookingVehicle : () => window.location.href = '/login'} />)}
+            {filtered.map(v => <VehicleCard key={v.id} vehicle={v} onBook={user ? setBookingVehicle : () => navigate('/login')} />)}
           </div>
         )}
 

@@ -33,7 +33,7 @@ export default function Footer() {
             <ul className="space-y-2">
               {[['Home', '/'], ['About', '/#about'], ['Services', '/#services'], ['How It Works', '/#how-it-works'], ['Market Prices', '/market-prices']].map(([label, href]) => (
                 <li key={label}>
-                  <a href={href} className="text-sm text-green-300 hover:text-white transition-colors">{label}</a>
+                  <Link to={href} className="text-sm text-green-300 hover:text-white transition-colors">{label}</Link>
                 </li>
               ))}
             </ul>

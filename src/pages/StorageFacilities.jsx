@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
 import { Search, MapPin, Star, Thermometer, Package, Phone, Mail, Calendar, AlertCircle } from 'lucide-react'
 import PublicLayout from '../layouts/PublicLayout'
 import DashboardLayout from '../layouts/DashboardLayout'
@@ -166,6 +167,7 @@ function WarehouseCard({ warehouse, onBook }) {
 
 export default function StorageFacilities() {
   const { user } = useAuth()
+  const navigate = useNavigate()
   const [search, setSearch] = useState('')
   const [filterType, setFilterType] = useState('all')
   const [bookingWarehouse, setBookingWarehouse] = useState(null)
@@ -197,7 +199,7 @@ export default function StorageFacilities() {
         {!user && (
           <div className="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-lg flex items-center gap-2 text-sm">
             <AlertCircle size={16} className="text-amber-600" />
-            <span className="text-amber-800"><a href="/login" className="font-medium hover:underline">Sign in</a> to book storage.</span>
+            <span className="text-amber-800"><Link to="/login" className="font-medium hover:underline">Sign in</Link> to book storage.</span>
           </div>
         )}
 
@@ -215,7 +217,7 @@ export default function StorageFacilities() {
           <EmptyState icon={Package} title="No facilities found" description="Try adjusting your search or filters." />
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {filtered.map(w => <WarehouseCard key={w.id} warehouse={w} onBook={user ? setBookingWarehouse : () => window.location.href = '/login'} />)}
+            {filtered.map(w => <WarehouseCard key={w.id} warehouse={w} onBook={user ? setBookingWarehouse : () => navigate('/login')} />)}
           </div>
         )}
 
