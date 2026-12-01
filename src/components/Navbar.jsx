@@ -53,9 +53,9 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <div className="hidden md:flex items-center gap-6">
+          <div className="hidden md:flex items-center md:gap-4 lg:gap-6">
             {navLinks.map(link => (
-              <Link key={link.href} to={link.href} className="text-sm font-medium text-gray-600 hover:text-green-800 transition-colors">
+              <Link key={link.href} to={link.href} className="text-sm font-medium text-gray-600 hover:text-green-800 transition-colors whitespace-nowrap">
                 {link.label}
               </Link>
             ))}
@@ -115,11 +115,11 @@ export default function Navbar() {
                 </div>
               </>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link to="/login" className="text-sm font-medium text-gray-700 hover:text-green-800 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors">
+              <div className="hidden sm:flex items-center gap-2">
+                <Link to="/login" className="text-sm font-medium text-gray-700 hover:text-green-800 px-3 py-1.5 rounded-lg hover:bg-gray-100 transition-colors whitespace-nowrap">
                   {t.nav.login}
                 </Link>
-                <Link to="/register" className="btn-primary text-sm py-2">{t.nav.getStarted}</Link>
+                <Link to="/register" className="btn-primary text-sm py-2 whitespace-nowrap">{t.nav.getStarted}</Link>
               </div>
             )}
 

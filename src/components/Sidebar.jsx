@@ -3,7 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import {
   Leaf, LayoutDashboard, Wheat, Warehouse, Truck, TrendingUp,
   ShoppingCart, Bell, Settings, LogOut, ChevronLeft, ChevronRight,
-  Users, BarChart2, Package, FileText, Home, Menu
+  Users, BarChart2, Package, FileText, Home, Menu, X
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { useLanguage } from '../context/LanguageContext'
@@ -82,6 +82,13 @@ export default function Sidebar({ role }) {
           <Leaf size={18} className="text-white" />
         </div>
         {!collapsed && <span className="font-bold text-green-800 text-lg">Field2Market</span>}
+        <button
+          onClick={() => setMobileOpen(false)}
+          className="lg:hidden ml-auto p-1.5 text-gray-500 hover:bg-gray-100 rounded-lg"
+          aria-label="Close menu"
+        >
+          <X size={18} />
+        </button>
       </div>
 
       {/* Nav */}
@@ -117,7 +124,7 @@ export default function Sidebar({ role }) {
               <LanguageSwitcher compact />
             </div>
           )}
-          <Link to="/" className={`sidebar-link ${collapsed ? 'justify-center' : ''}`} title={collapsed ? t.nav.backHome : ''}>
+          <Link to="/" onClick={() => setMobileOpen(false)} className={`sidebar-link ${collapsed ? 'justify-center' : ''}`} title={collapsed ? t.nav.backHome : ''}>
             <Home size={18} />
             {!collapsed && <span>{t.nav.backHome}</span>}
           </Link>
@@ -179,7 +186,7 @@ export default function Sidebar({ role }) {
       {mobileOpen && (
         <div className="lg:hidden fixed inset-0 z-50">
           <div className="absolute inset-0 bg-black/40" onClick={() => setMobileOpen(false)} />
-          <div className="absolute left-0 top-0 bottom-0 w-72 bg-white shadow-xl">
+          <div className="absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-white shadow-xl">
             <SidebarContent />
           </div>
         </div>

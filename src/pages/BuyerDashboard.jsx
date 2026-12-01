@@ -198,21 +198,23 @@ export default function BuyerDashboard({ defaultTab = 'browse' }) {
               <div className="card"><EmptyState icon={MessageSquare} title="No enquiries yet" description="Send enquiries to farmers from the Browse tab." /></div>
             ) : (
               <div className="card overflow-hidden p-0">
-                <table className="w-full">
-                  <thead className="bg-gray-50 border-b"><tr>{['Crop', 'Farmer', 'Qty', 'Offered', 'Date', 'Status'].map(h => <th key={h} className="table-header">{h}</th>)}</tr></thead>
-                  <tbody>
-                    {enquiries.map(e => (
-                      <tr key={e.id} className="table-row">
-                        <td className="table-cell font-medium">{e.cropName}</td>
-                        <td className="table-cell text-gray-500">ID: {e.farmerId}</td>
-                        <td className="table-cell">{e.quantity} qt</td>
-                        <td className="table-cell font-medium text-green-700">₹{e.offeredPrice}/qt</td>
-                        <td className="table-cell text-gray-400 text-xs">{e.createdAt}</td>
-                        <td className="table-cell"><span className={statusColor(e.status)}>{e.status}</span></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div className="overflow-x-auto">
+                  <table className="w-full">
+                    <thead className="bg-gray-50 border-b"><tr>{['Crop', 'Farmer', 'Qty', 'Offered', 'Date', 'Status'].map(h => <th key={h} className="table-header">{h}</th>)}</tr></thead>
+                    <tbody>
+                      {enquiries.map(e => (
+                        <tr key={e.id} className="table-row">
+                          <td className="table-cell font-medium">{e.cropName}</td>
+                          <td className="table-cell text-gray-500">ID: {e.farmerId}</td>
+                          <td className="table-cell">{e.quantity} qt</td>
+                          <td className="table-cell font-medium text-green-700">₹{e.offeredPrice}/qt</td>
+                          <td className="table-cell text-gray-400 text-xs">{e.createdAt}</td>
+                          <td className="table-cell"><span className={statusColor(e.status)}>{e.status}</span></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
           </div>
