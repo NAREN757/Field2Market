@@ -1,4 +1,4 @@
-# Field2Market
+# Field2Market.
 
 **Smart Farmer-to-Market Platform** — a React + Vite web application connecting farmers, buyers, warehouse owners, transport providers, and administrators in an agricultural supply-chain marketplace.
 
